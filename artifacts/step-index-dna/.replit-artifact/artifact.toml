@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Step Index 100 DNA Engine"
+version = "1.0.0"
+id = "artifacts/step-index-dna"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20154
+
+[services.development]
+run = "pnpm --filter @workspace/step-index-dna run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/step-index-dna", "run", "build" ]
+publicDir = "artifacts/step-index-dna/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20154"
+BASE_PATH = "/"

@@ -1,0 +1,87 @@
+Here is the master technical prompt to update you with this two-filter logic, including the separate stores for 3-tick and 4-tick discovery patterns.
+
+Prompt: Implement Two-Filter Discovery & Signal Phase Logic
+
+"SYSTEM UPGRADE: Two-Phase Pattern Detection & Signal Verification
+
+We are refining the pattern logic to use a strict two-filter system: Discovery Phase and Signal Phase. Please implement the following architecture:
+
+1. Discovery Phase (Filter 1):
+
+
+
+Monitor the rolling window for sequences of 3 ticks (Discovery-3) and 4 ticks (Discovery-4).
+
+A sequence is only 'Discovered' if it matches historical data within the current 2,000-tick window (starting analysis after the first 50 ticks).
+
+2. Signal Phase & Verification (Filter 2):
+
+
+
+Once a Discovery pattern is matched, look at the historical continuation.
+
+Find patterns where the subsequent ticks (after the 3rd or 4th) moved in a single direction for at least 4 to 7 ticks historically.
+
+Execution Logic:
+
+Tick 4 (or 5): Raise 'Signal Detected' (Match historic direction).
+
+Tick 5 (or 6): 'Server Confirmation' (Verify current tick matches historic direction).
+
+Tick 6 (or 7): 'Entry' (Bot fires 1-tick contract).
+
+Tick 7+: 'Result' (Log win/loss).
+
+3. Data Stores & Continuation Logging:
+
+
+
+Create two separate internal stores: discovery3_patterns and discovery4_patterns.
+
+For every confirmed pattern, log the Continuation Length (how many ticks it actually continued in that direction).
+
+This data must be used to calculate if a 1-tick, 2-tick, or 3-tick contract is statistically safer for that specific pattern.
+
+4. UI Layout Update:
+
+
+
+Add a 'Discovery Intelligence' panel. It should list active and past signals with:
+
+Discovery Phase Indicators: RSI, ADX, and DigitZ at the time of discovery.
+
+Frequency: How often this exact 3 or 4-tick setup appeared.
+
+Intervals: Average time/ticks between appearances (e.g., 'Shows up every 12 mins / 140 ticks').
+
+Continuation Heatmap: A small bar showing the distribution of continuation lengths (e.g., 60% went 5 ticks, 20% went 7 ticks).
+
+5. Updated JSON Export:
+
+
+
+Ensure the JSON download includes the discoveryPhase (3 or 4), the signalDirection, and the avgContinuationLength so the bot can set the contract duration (1, 2, or 3 ticks) automatically."
+
+Why this ensures the win on 1-tick contracts:
+
+Eliminating Early Entries: Most traders enter at the 3rd tick. By cklicking the place trade button at the 4th, we give time for the server to  the 5th to Confirm,then start counting 0n 6 if they approve early you are only entering when the "momentum algorithm" of the Step Index is already committed to a direction.
+
+Continuation Length: By logging exactly how long the move lasted (4, 5, 6, or 7 ticks), your dashboard will tell you: "Pattern UUD historically continues for 6 ticks. Since we are entering at tick 6, a 1-tick contract is 90% safe."
+
+Localized Statistics: Storing the RSI and ADX at the moment of discovery ensures you aren't just trading a sequence of letters (UUD), but a specific market condition (UUD while oversold and high volatility).
+
+The "Discovery Intelligence" Layout
+
+Once the agent finishes, you should see a list that looks like this:
+
+
+
+Setup: UUD (Discovery-3)
+
+Signal: UP
+
+Avg Continuation: 5.2 Ticks
+
+Confidence: 88%
+
+Last Seen: 12 mins ago

@@ -1,0 +1,55 @@
+Here is the diagnosis and the specific logic update to give the agent to clean this up.
+
+1. The "Ghost Pattern" Problem
+The Issue: Your logs show patterns like UDUDU with 0% success being registered.
+The Fix: We must change the Registry Initiation Rule. Instead of creating a record the moment a 5-tick pre-sequence is seen, the code must only "Open a file" for a pattern the moment it completes its first successful 5-streak. * Current Logic: On every tick -> Track pattern -> If seen, add to Atlas. (Too much noise).
+
+New Logic: On Streak Detection -> Identify Pre-Sequence -> If success, add to Atlas.
+
+Negative Sampling: Only start counting totalSeen (failures) after the pattern has proven it can win at least once.
+
+2. The "Regime D" Trap & Flicker
+The Issue: Your metrics show BBW 0.00 and ADX 10.70.
+
+If BBW is 0.00, the market is in a "Micro-Squeeze," but because your RSI is 55.30, it is just outside the Regime A (45–55) window.
+
+Because ADX is low (10.70), it can't enter Regime B.
+
+Result: It defaults to Regime D.
+
+If the market stays in D, it means the "Persistence Ratio" is likely hovering right around the 45% fail-safe, forcing the bot to stay offline. We need to "widen the gates" slightly to allow the bot to breathe.
+
+The "Calibration & Cleanup" Prompt for Replit
+Copy and paste this to the Agent to fix the registry and the regime sensitivity.
+
+Prompt for Replit Agent:
+
+"Refine the Evolutionary Engine with the following logic corrections to stop pattern noise and regime flickering:
+
+1. Pattern Registration Filter (Success-First)
+Modify the Atlas Update: Strictly DO NOT create a new entry in the PatternAtlas for a pre-sequence unless it has triggered at least one streak_success.
+
+The Rule: A pattern is 'discovered' only when it leads to a 5-tick streak. Once discovered, then and only then do you start tracking its total_seen and negative_samples for future occurrences.
+
+UI Cleanup: Remove any patterns from the display that have a successCount of 0.
+
+2. Regime Sensitivity Recalibration
+The current thresholds are too restrictive for the Step Index 100 volatility. Adjust the transition logic:
+
+Regime A (Squeeze): Widen the RSI window to 40–60 (was 45–55). If BBW < 0.7 and RSI is within this wider 40–60 range, trigger Regime A.
+
+Regime B (Trend): Lower the ADX requirement to > 20 (was 25). If the market is walking the bands with ADX at 21, it is a valid trend.
+
+Hysteresis Buffer: To prevent flickering, once a regime (A, B, or C) is locked, it must stay active for at least 10 ticks unless a 'Priority Regime' (like the Regime C Exhaustion) is triggered.
+
+3. Physics Bug Check
+BBW Check: My logs show BBW 0.00. Ensure the BBW calculation isn't returning 0 due to a rounding error or a small window. If BBW is 0, ensure the Strain calculation does not result in Infinity or NaN.
+
+Strain Formula: Ensure Strain uses a minimum floor for the Standard Deviation to prevent division by zero errors."
+
+What this achieves:
+Cleaner Atlas: You will only see patterns that have actually "proven" they can lead to a win. The 0% success "ghosts" will vanish.
+
+Stable States: By widening the RSI for Squeezes (A) and lowering the ADX for Trends (B), the bot will spend less time in the "Noise" (D) and more time in the "Entry Gates" (A and B).
+
+Hysteresis: Increasing the lock-in to 10 ticks means the bot won't jump back into Regime D just because one tick fluctuated.

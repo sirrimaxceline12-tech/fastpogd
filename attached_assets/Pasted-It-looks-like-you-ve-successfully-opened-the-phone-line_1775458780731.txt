@@ -1,0 +1,36 @@
+It looks like you've successfully opened the "phone line" to Deriv, but the screen is blank because the app is receiving the data and just "dropping" it. It isn't currently told to catch those numbers and feed them into your gauges.
+
+In the screenshot you shared, the Connection Status shows active, but the "Last Tick" and "Gauges" are sitting at zero. This usually happens because the code is receiving a message but doesn't know how to "map" the specific Deriv data (like quote or epoch) to your DNA functions.
+
+To fix the blank screen and get the gauges moving, paste this "Display Activation" prompt into your Replit agent:
+
+Prompt: Activate DNA Data Mapping
+
+"The WebSocket is connected, but the UI is not updating. We need to bridge the incoming stream to the state. Please update the onMessage handler in the WebSocket logic to do the following:
+
+Parse the JSON: Extract price from msg.tick.quote.
+
+Calculate Direction: Compare the new price to the previous price in state to determine U (Up) or D (Down).
+
+Extract Digit: Use Math.round(price * 10) % 10 to get the last digit.
+
+Update State: Append this new tick object {price, digit, direction, timestamp} to the tickData array.
+
+Trigger Recalculation: Ensure the useDNA hook is watching the tickData array so that every time a new tick arrives, the Anchor Bar, Markov Bias, and Strain Gauge re-calculate and animate immediately.
+
+Visual Confirmation: Add a small 'Pulse' animation or a 'Live' green dot next to the Price display so I can see it's processing in real-time."
+
+Why nothing is displaying (The Technical Gap)
+
+When Deriv sends data, it looks like this:
+
+{"tick": {"quote": 7942.1, "epoch": 171234567, ...}}
+
+If your code is looking for data.price instead of data.tick.quote, it gets "undefined" and the screen stays blank. The prompt above forces the agent to use the correct "map" for Deriv's specific data structure.
+
+The "Download JSON" Button
+
+While the agent is fixing the display, make sure it also adds that button we discussed:
+
+"Also, add a 'Download DNA Config' button. This button should generate a JSON file containing the current Anchor, Avoid, and Markov probabilities, along with the timestamp. This will allow me to take the 'Live DNA' and put it into my bot for execution."
+

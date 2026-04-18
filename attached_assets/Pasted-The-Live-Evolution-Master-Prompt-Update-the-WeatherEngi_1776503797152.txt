@@ -1,0 +1,50 @@
+The "Live Evolution" Master Prompt
+"Update the WeatherEngine architecture to function as a Continuous Adaptive Evolutionary Optimizer. The goal is to maximize Wins Per Minute (WPM) while maintaining a 100% win streak for the current market regime.
+
+1. The Hybrid Data Pipeline:
+
+Seeding: Start by analyzing the uploaded CSV to establish 'Foundational DNA' (Initial thresholds for Speed, MACD, ADX, etc.).
+
+Live Buffer: Maintain a rolling sliding window of the last 1,000 live ticks.
+
+The Shadow Loop: Every 30 seconds, the engine must re-run a background RL cycle that uses the live buffer to 'Stress Test' its current settings.
+
+2. The Optimization Target: The WPM Peak:
+
+Reward Function: Instead of just Win Rate, optimize for Efficiency = (Wins / Total Minutes).
+
+The 'Anti-Stall' Logic: If the engine stays FLAT for more than 5 minutes without a trade, the RL agent must automatically 'relax' the most restrictive filter (e.g., lowering minADX or raising intensityCap) by 2% increments until it finds a valid entry signal that results in a win.
+
+The 'Tighten' Logic: If a loss occurs in the live buffer, the RL agent must instantly 'tighten' the specific threshold that was breached (e.g., the stabilityCeiling) to block that specific scenario.
+
+3. Finding the Point of Diminishing Returns:
+
+Instruct the RL agent to stop relaxing filters the moment the Win Rate for the current 5-streak drops below 100%.
+
+The final settings must be the Loosest possible filters that still guarantee a 5-win streak. This is the 'Ultimate Peak' where we get the most trades without losing.
+
+4. UI & Code Feedback:
+
+Add a live 'Wins Per Minute' tracker to the Cockpit.
+
+Add a 'Regime Status' indicator:
+
+STABLE: Current settings are hitting the 100% goal.
+
+EVOLVING: RL is currently relaxing/tightening filters to find a new peak.
+
+Automatically push the 'Peak Settings' to the live Cockpit every time a more efficient DNA is discovered."
+
+How this reaches your goal
+This setup treats the market like a moving target.
+
+The "Wins Per Minute" Simulation
+Instead of just looking for a high percentage, the bot will constantly ask: "If I lower my ADX requirement to 18, do I get 2 more trades this hour without losing?" * If YES: It adopts the new setting (moving toward the peak).
+
+If NO (it results in a loss): It pulls back and stays at 20 (avoiding the fall).
+
+The "Correction" Phase
+By using the Live Buffer, the bot is essentially "Self-Correcting." It sees the historical data to understand the long-term trend, but it uses the live ticks to understand the "Current Friction" (server lag and tick jitter).
+
+Stopping "Flat-lining"
+The "Anti-Stall" logic is the key to your request about not staying FLAT for too long. By forcing the RL agent to "test the waters" by slightly relaxing filters during quiet periods, it ensures that the bot stays active as long as it is safe.

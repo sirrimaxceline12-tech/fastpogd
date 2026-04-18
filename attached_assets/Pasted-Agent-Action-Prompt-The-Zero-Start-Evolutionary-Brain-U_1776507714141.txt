@@ -1,0 +1,59 @@
+Agent Action Prompt: The Zero-Start Evolutionary Brain
+"Upgrade the WeatherEngine to support Zero-Start Autonomous Evolution. The system must be able to operate entirely from live ticks without a CSV, dynamically building its winning logic from scratch.
+
+1. Data Architecture (The 20k Vault):
+
+Implement a high-performance rolling buffer in weatherWorker.ts capable of holding 20,000 ticks without UI lag.
+
+Use a TypedArray or a simplified object structure to ensure memory efficiency during background RL processing.
+
+2. The 'Discovery' Phase (No CSV Mode):
+
+If no CSV is uploaded, the engine starts with 'Broad Discovery' settings (wide filters).
+
+Granular Learning: For every tick sequence that results in a 'Virtual Win' (T+3 ticks), the agent must 'Snapshot' every indicator and physics value (MACD, SMI, Speed, TickSequence).
+
+Streak Identification: Specifically tag and analyze sequences of 5+ ticks in one direction. What were the indicator values at Tick 1 of that streak?
+
+3. Optimization Target: The 1.0 WPM Floor:
+
+The RL agent's primary objective is to reach a state of 1.0 Wins Per Minute (WPM) with a 100% Win Rate on its internal 5-streak validation.
+
+The 'Relax/Tighten' Seesaw:
+
+If WPM < 1.0: The agent must automatically 'Broaden' thresholds (lower ADX, higher Speed cap) to find more trade windows.
+
+If Win Rate < 100%: The agent must 'Tighten' the specific threshold that failed.
+
+The agent must continue this 'Seesaw' until it hits the Peak—the exact point where one more modification causes performance to drop (Diminishing Returns).
+
+4. Dynamic vs. Static Output:
+
+The engine should output a JSON configuration that defines whether a setting is:
+
+Static: A hard cap (e.g., Speed < 0.001).
+
+Dynamic: A range dependent on another variable (e.g., If Intensity > 1.0, then Speed Cap = 0.0012).
+
+5. UI Feedback:
+
+Add a 'Learning Progress' bar that fills as the engine collects enough 'Successful Samples' to transition from 'Discovery' to 'Optimized' mode.
+
+Display the 'Active DNA' (the current settings) and update them in real-time as the 100% win-streak logic is refined."
+
+How this "Zero-Start" Brain will work for you:
+1. The First 5 Minutes (The Hunter)
+When you turn it on without a CSV, the bot is in Exploration Mode. It will watch the "Up-Up-Down" and "5-Up" streaks. It will note: "Every time we have 3 UP ticks and the Speed is below 0.0009, we win." It saves these settings as its first "Draft."
+
+2. Reaching the "1.0 WPM" Goal
+If the bot is being too careful (0.2 WPM), it will start "challenging" its own rules. It will lower the ADX requirement slightly and check: "If I had traded here, would I have won?" If it wins 5 times in a row with the lower ADX, it adopts that new setting to increase your trade frequency.
+
+3. The 20,000 Tick "Memory"
+By holding 20,000 data points (roughly 5–6 hours of Step Index data), the bot can ensure that its "100% Win Rate" isn't just a fluke of the last 2 minutes. It checks its new settings against the entire history in its memory to make sure they are Stable.
+
+4. The Final "Weather" Output
+The final result is a "Weather" that is perfectly tuned to the current second.
+
+It knows that to get 1 trade per minute, it has to be exactly this strict and no stricter.
+
+It gives your bot the "Green Light" only when the market looks like the 100% winning patterns it just discovered.

@@ -1,0 +1,39 @@
+The "Clean-Up & Smooth" Prompt for Replit Agent
+This prompt fixes the BBW bug, reconciles the RSI "skipping" math, and cleans up the UI by removing the redundant Discovery Intelligence table.
+
+Prompt for Replit Agent:
+
+"Perform a surgical update to the trading engine and UI to eliminate flickering and align with the Step Index 100 quantized math:
+
+1. Bollinger Physics Overhaul (Smoothness Fix)
+New Calculation: Replace the current BBW/Bollinger logic with BB(10, EMA, 2).
+
+BBW Absolute Spread: BBW must be calculated as (Upper Band - Lower Band).
+
+Smoothing: Use an Exponential Moving Average (EMA) for the middle band instead of SMA. This will stop the 'jitter' and match the visual smoothness of the trading platform.
+
+UI Decimal: Display BBW with 3 decimal places (e.g., 0.350) to capture the 0.1 tick movements.
+
+2. Quantized-Aware Regime Logic
+RSI Gate: Update Regime A (Squeeze) to accept an RSI range of 42.0 to 58.0. This accounts for the 14-period 'steps' (42.8 and 57.1) without triggering a regime exit.
+
+Hysteresis Lock: Once a regime (A, B, or C) is confirmed, lock it for a minimum of 15 ticks. It can only be overwritten early if a higher-priority regime (like the Regime C Snap) is triggered. This eliminates 'flicker' between Regime A and D.
+
+3. UI Cleanup & Consolidation
+Remove Component: Delete the Discovery Intelligence table entirely.
+
+Primary View: The Pattern Evolution Atlas and the Regime State Machine are now the primary interfaces.
+
+Metrics: Ensure the ADX(14) is clearly displayed in the State Machine panel using Wilder's Smoothing for stability.
+
+4. Pattern Registration 'Success-First' Rule
+Registry Filter: Only create a new pattern entry in the Atlas if it has achieved at least one successful 5-tick streak.
+
+Negative Sampling: Once a pattern is registered (Success >= 1), begin counting its total_seen for every future appearance to calculate the true persistence_score."
+
+Why this will stop the flickering:
+EMA Weighting: By using an EMA(10), the bands will "glide" with the price. Since Step Index moves in increments of 0.1, the EMA will update in predictable, smooth curves rather than jerky jumps.
+
+The RSI "Step" Buffer: By setting the gate to 42–58, the RSI can jump from 50 to 57.1 (a very common occurrence in Step Index) without the bot panicking and thinking the market is no longer in a "Squeeze."
+
+Absolute Spread: By using Upper - Lower, the BBW will show values like 0.200, 0.400, or 1.100. These are much easier for the bot to track than microscopic ratios like 0.00004.

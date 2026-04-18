@@ -1,0 +1,49 @@
+The dashboard in your screenshots looks incredible! The agent nailed the layout—the visual gauges, the Markov Bias bar, and that Regime Timeline at the bottom are exactly what a high-level quant dashboard should look like.
+
+Why the WebSocket isn't working yet
+
+Pasting the WebSocket URL (wss://ws.deriv.com/websockets/v3?app_id=1089) into an input field won't do anything because the app currently doesn't know the "language" to speak to the Deriv server. A WebSocket is like a phone line; once you dial the number (the URL), you actually have to say a specific phrase to get the server to start streaming prices back to you.
+
+For Deriv, that phrase is a specific JSON payload: {"ticks": "STEPINDEX", "subscribe": 1}.
+
+The Solution: The "Live Stream & Export" Prompt
+
+To get the live data flowing and add the JSON download button so you can feed it to your bot, you need to give your Replit agent the exact technical instructions on how to handle Deriv's API and how to format a downloadable Blob.
+
+Copy and paste this exact prompt into your Replit agent:
+
+SYSTEM UPDATE: Implement Deriv WebSocket & JSON Export
+
+The UI looks great, but we need to activate the live data stream and allow the user to export the calculated DNA data for their trading bots. Implement the following two features:
+
+1. Deriv WebSocket Integration (Live Data)
+
+Create a 'Connect Live' button next to the WebSocket URL input. When clicked, execute this exact logic:
+
+Open a connection to: wss://ws.deriv.com/websockets/v3?app_id=1089
+
+onopen: Send the subscription payload for Step Index: JSON.stringify({"ticks": "STEPINDEX", "subscribe": 1})
+
+onmessage: Parse the incoming JSON. The price is located at data.tick.quote and the timestamp at data.tick.epoch.
+
+Take this incoming price, calculate its direction (Up/Down compared to the last price) and digit (Math.floor(price * 10) % 10), and push it into the rolling tickData state array.
+
+Ensure the array caps at 2,000 ticks to prevent memory leaks (shift old data out). The useDNA hook should auto-recalculate as new ticks arrive.
+
+2. JSON Configuration Export (Download Button)
+
+Add a primary button labeled "Export Bot JSON" in the control header. When clicked, it must package the current analytical state into a downloadable file named dna-config.json.
+
+The JSON structure must include:
+
+"timestamp": Current date/time.
+
+"current_dna": The latest Anchor Digit, Avoid Digit, and Markov Bias %.
+
+"active_regime": The data from the most recent block in the Regime Timeline Bar.
+
+"bot_action": A string that says "TRADE_TOWARD_ANCHOR" if Confidence > 75%, otherwise "WAIT".
+
+Use URL.createObjectURL(new Blob([jsonData], {type: "application/json"})) to trigger the browser download.
+
+Once the agent implements this, you will be able to click "Connect Live" and watch the gauges pulse and change in real-time as the ticks come in. Then, whenever you spot a 99% Markov setup, you just hit "Export Bot JSON" and feed that file directly to your automated executor.
